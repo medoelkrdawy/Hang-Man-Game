@@ -1,0 +1,275 @@
+*{
+    box-sizing: border-box;
+}
+body{
+    font-family: Arial, Helvetica, sans-serif;
+}
+.container{
+    margin: 20px auto;
+    width: 1000px;
+}
+.row{
+    display: flex;
+}
+hr{
+    border: 3px solid #E111;
+}
+.game-info{
+    display: flex;
+}
+.game-info .game-name{
+    flex:1;
+}
+.game-info .category{
+    flex: 1;
+    text-align: right;
+}
+.game-info .category span{
+    font-weight: bold;
+    color: #E91e63;
+    text-transform: capitalize;
+}
+.hangman-draw{
+    flex: 1;
+    padding: 20px;
+    height: 324px;
+    background-color: #fcf8f8;
+}
+.hangman-draw .the-draw{
+    width: 60px;
+    height: 280px;
+    border-bottom: 4px solid #222;
+    position: relative;
+    margin: auto;
+    left: -60px;
+    display: none;
+
+}
+.hangman-draw .stand{
+    display: none;
+}
+.hangman-draw .stand::before{
+    content: "";
+    position: absolute;
+    width: 4px;
+    background-color: #222;
+    height: 100%;
+    left: 50%;
+    margin-left: -2px;
+
+
+}
+
+.hangman-draw .hang{
+    display: none;
+}
+.hangman-draw .hang::before{
+    content: "";
+    position: absolute;
+    width: 100px;
+    background-color: #222;
+    height: 4px;
+    left: 30px;
+    top: 15px;
+}
+
+.hangman-draw .hang::after{
+    content: "";
+    position: absolute;
+    width: 4px;
+    background-color: #222;
+    height: 45px;
+    left: 126px;
+    top: 15px;
+}
+.hangman-draw .rope{
+width: 70px;
+height: 70px;
+border-radius: 50%;
+border: 4px dashed #222;
+top: 58px;
+left: 95px;
+position: absolute;
+    display: none;
+
+}
+.hangman-draw .man .head{
+width: 50px;
+height: 50px;
+border-radius: 50%;
+border: 4px solid #222;
+top: 67px;
+left: 105px;
+position: absolute;
+    display: none;
+
+}
+.hangman-draw .body{
+    width: 4px;
+    height: 100px;
+    background-color: #222;
+    position: absolute;
+    top: 117px;
+    left: 129px;
+        display: none;
+
+
+}
+
+.hangman-draw .man .hands::before, .hands::after{
+    content: "";
+    width: 80px;
+    height: 4px;
+    background-color: #222;
+    position: absolute;
+    top: 120px;
+
+}
+.hangman-draw .man .hands{
+    display: none;
+}
+.hangman-draw .man .hands::before{
+    left:127px ;
+    transform: rotate(-21deg);
+}
+.hangman-draw .man .hands::after{
+    left:56px ;
+    transform: rotate(21deg);
+}
+
+.hangman-draw .man .legs{
+    display: none;
+}
+.hangman-draw .man .legs::before, .legs::after{
+    content: "";
+    width: 70px;
+    height: 4px;
+    background-color: #222;
+    position: absolute;
+    top: 226px;
+   
+}
+.hangman-draw .man .legs::before{
+    transform: rotate(20deg);
+     left: 129px;
+}
+
+.hangman-draw .man .legs::after{
+    transform: rotate(-20deg);
+     left: 62px;
+}
+.hangman-draw.wrong-1 .the-draw{
+    display: block;
+}
+.hangman-draw.wrong-2 .stand {
+    display: block;
+}
+.hangman-draw.wrong-3 .hang{
+    display: block;
+}
+.hangman-draw.wrong-4 .rope{    display: block;}
+.hangman-draw.wrong-5 .head{    display: block;}
+.hangman-draw.wrong-6 .body{    display: block;}
+.hangman-draw.wrong-7 .hands{    display: block;}
+.hangman-draw.wrong-8 .legs{    display: block;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.letters{
+    flex: 1;
+    padding: 20px;
+    text-align: center;
+}
+.letters.finished{
+    pointer-events: none;
+}
+.letters .letter-box{
+    width: 55px;
+    height: 55px;
+    background-color: rgb(14, 141, 214);
+    color: white;
+    margin-right: 10px;
+    line-height: 55px;
+    font-size: 25px;
+    display: inline-block;
+    cursor: pointer;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+.letters .letter-box.clicked{
+    background-color: #222;
+    opacity: .2;
+    pointer-events: none;
+}
+.letters-guess{
+    background-color: rgba(5, 209, 236, 0.493);
+    min-height: 50px;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+}
+.letters-guess span{
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+    background-color: white;
+    border-bottom:3px solid #222;
+    font-size: 50px;
+    color: #1e98e9;
+    font-weight: bold;
+}
+
+.letters-guess span.with-space{
+    background-color: none;
+    border-bottom: none;
+    position: relative;
+
+
+
+}
+.letters-guess span.with-space{
+    width: 20px;
+    height: 4px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+}
+.popup{
+    width: 600px;
+    height: 100px;
+    font-weight: bold;
+    background-color: #e61f82b9;
+    text-align: center;
+    position: fixed;
+    top: 130px;
+    left: 178px;  
+    padding: 30px;
+    color: white;
+    font-size: 25px;
+
+}
+.wining{
+        width: 600px;
+    height: 100px;
+    font-weight: bold;
+    background-color: #e61f82b9;
+    text-align: center;
+    position: fixed;
+    top: 130px;
+    left: 178px;  
+    padding: 30px;
+    color: white;
+    font-size: 25px;
+}
